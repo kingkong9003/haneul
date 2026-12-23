@@ -47,7 +47,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 ## Source code
 
-Haneul은 **Mozilla Public License 2.0(MPL-2.0)** 으로 배포합니다. 이 저장소에서 [이슈를 열어](https://github.com/kingkong9003/haneul/issues/new) 소스 코드를 요청하시면 해당 버전에 적용된 변경 사항을 포함한 MPL-2.0 대상 소스 코드를 제공합니다. 설치한 버전이나 ZIP 파일명을 적어 주세요. 공개 이슈에는 개인 정보나 브라우저 프로필을 올리지 마세요.
+Haneul은 **Mozilla Public License 2.0(MPL-2.0)** 으로 배포합니다. 소스 코드는 [kingkong9003/haneul-core](https://github.com/kingkong9003/haneul-core)에 공개되어 있습니다. 특정 배포 버전의 소스가 필요하면 [이슈를 열어](https://github.com/kingkong9003/haneul/issues/new) 버전이나 ZIP 파일명을 알려 주세요. 공개 이슈에는 개인 정보나 브라우저 프로필을 올리지 마세요.
 
 ## License
 
