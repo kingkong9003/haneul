@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2b71dd">
+  <link rel="icon" href="icons/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="icons/haneul.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
   <title>Haneul (하늘) — Windows용 브라우저</title>
   <meta name="description" content="광고를 차단하고 탭 절전으로 메모리를 아끼는 가벼운 Windows 브라우저, Haneul(하늘)을 다운로드하세요.">
   <style>
@@ -27,7 +33,6 @@
       --sky: #86bfff;
       --haze: #eff8ff;
       --cloud: #fff;
-      --trail: #3882ec;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -43,7 +48,6 @@
         --sky: #234e94;
         --haze: #0c172b;
         --cloud: #39639e;
-        --trail: #92c2ff;
       }
     }
 
@@ -88,11 +92,11 @@
       font-weight: 750;
       letter-spacing: -.045em;
     }
-    .brand svg { color: var(--blue); }
+    .brand img { flex-shrink: 0; }
     header nav { display: flex; gap: 2rem; font-size: .95rem; font-weight: 600; }
     header nav a { padding-block: .6rem; }
     .intro { position: relative; padding: 62px 0 109px; }
-    .flight {
+    .sunrise {
       position: absolute;
       z-index: -1;
       width: 57%;
@@ -214,7 +218,7 @@
     @media (max-width: 1040px) {
       .wrap { width: 91%; }
       .intro { padding: 44px 0 88px; }
-      .flight { width: 52%; right: -5%; }
+      .sunrise { width: 52%; right: -5%; }
       .english { font-size: .9rem; max-width: 55%; }
       .actions { gap: 1rem; }
       .download { padding: .9rem 1.3rem; font-size: 1rem; }
@@ -226,12 +230,12 @@
       .wrap { width: min(89%, 35rem); }
       header { min-height: 68px; }
       .brand { font-size: 1.2rem; gap: 6px; }
-      .brand svg { width: 27px; }
+      .brand img { width: 27px; height: 27px; }
       header nav { gap: 1.15rem; font-size: .875rem; }
       .sky { height: min(24rem, 70vw + 6rem); }
       .clouds { width: 165%; right: -7%; }
       .intro { text-align: center; padding: 0 0 1rem; }
-      .flight {
+      .sunrise {
         position: relative;
         right: auto;
         width: min(96%, 22rem);
@@ -283,12 +287,7 @@
 
       <header class="wrap row">
         <div class="brand">
-          <svg width="35" height="35" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-            <path d="M1 13 35 3 14 18Z"/>
-            <path opacity=".65" d="m14 18 21-15-19 25Z"/>
-            <path d="M16 28 35 3 21 24Z" opacity=".85"/>
-            <path d="M17 20 35 3 26 33Z"/>
-          </svg>
+          <img src="icons/haneul.svg" width="35" height="35" alt="">
           Haneul
         </div>
         <nav aria-label="주요 메뉴">
@@ -303,48 +302,28 @@
       </header>
 
       <div class="intro wrap">
-        <svg class="flight" viewBox="0 0 640 420" fill="none" aria-hidden="true">
+        <svg class="sunrise" viewBox="0 0 640 420" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="wake">
-              <stop stop-color="var(--trail)" stop-opacity="0"/>
-              <stop offset=".46" stop-color="var(--trail)"/>
-            </linearGradient>
-            <linearGradient id="far-wing" x1="0" y1=".6" x2="1" y2=".3">
-              <stop stop-color="#e8f4ff"/>
-              <stop offset=".32" stop-color="#fff"/>
-              <stop offset="1" stop-color="#f4fbff"/>
-            </linearGradient>
-            <linearGradient id="fold" x1=".2" y1="1" x2=".85" y2=".1">
-              <stop stop-color="#1661de"/>
-              <stop offset=".6" stop-color="#69aaff"/>
-              <stop offset="1" stop-color="#c2e4ff"/>
-            </linearGradient>
-            <linearGradient id="wing" x1=".14" y1=".72" x2=".85" y2=".28">
-              <stop stop-color="#c0dcff"/>
-              <stop offset=".5" stop-color="#f7fbff"/>
-              <stop offset="1" stop-color="#fff"/>
+            <linearGradient id="cloud" x2="0" y2="1">
+              <stop stop-color="var(--cloud)"/>
+              <stop offset="1" stop-color="var(--haze)" stop-opacity=".6"/>
             </linearGradient>
             <path id="glint" d="M0-13Q1-1 11 0 1 1 0 13-1 1-11 0-1-1 0-13Z"/>
           </defs>
+          <circle cx="352" cy="192" r="192" fill="#fff" opacity=".1"/>
+          <circle cx="352" cy="192" r="169" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-opacity=".5"/>
+          <image href="icons/haneul.svg" x="192" y="32" width="320" height="320"
+                 style="filter: drop-shadow(0 16px 18px #1653b139)"/>
+          <g fill="url(#cloud)">
+            <path d="M427 294a38 38 0 0 1 40-31 56 56 0 0 1 108 9 32 32 0 0 1 39 22Z"/>
+            <path d="M73 330a41 41 0 0 1 46-35 60 60 0 0 1 117-5 36 36 0 0 1 46 23 28 28 0 0 1 32 17Z"/>
+          </g>
           <g fill="#fff">
-            <use href="#glint" transform="translate(258 68) scale(.9)"/>
-            <use href="#glint" transform="translate(562 246) scale(1.12)"/>
-            <use href="#glint" transform="translate(528 274) scale(.46)"/>
-            <circle cx="374" cy="43" r="2.5"/>
-            <circle cx="593" cy="157" r="3"/>
-          </g>
-          <use href="#glint" fill="var(--trail)" transform="translate(168 233) scale(.72)"/>
-          <path d="M-44 403C134 397 204 325 159 290C115 256 76 326 145 338C193 346 243 306 284 256"
-                stroke="url(#wake)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 11"/>
-          <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7">
-            <path d="m155 191 55-22m-7 35 36-16m166 135 41-58"/>
-          </g>
-          <g style="filter: drop-shadow(0 20px 17px #1653b139)">
-            <path fill="#164eaf" d="m303 293 96-67L552 48Z"/>
-            <path fill="url(#fold)" d="m303 293-13-95L552 48Z"/>
-            <path fill="url(#far-wing)" d="M155 145 552 48 290 198Z"/>
-            <path fill="url(#wing)" d="M330 217 552 48 420 298Z"/>
-            <path stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M155 145 550 49 330 217 420 298"/>
+            <use href="#glint" transform="translate(162 103) scale(.9)"/>
+            <use href="#glint" transform="translate(551 132) scale(1.12)"/>
+            <use href="#glint" transform="translate(577 159) scale(.46)"/>
+            <circle cx="121" cy="183" r="3"/>
+            <circle cx="497" cy="45" r="2.5"/>
           </g>
         </svg>
 
@@ -352,7 +331,7 @@
         <p class="summary">광고를 차단하고 메모리를 아끼는 가벼운 Windows 브라우저</p>
         <p class="english" lang="en">A lightweight browser with built-in ad blocking.</p>
         <div class="actions">
-          <a class="download" href="https://github.com/kingkong9003/haneul/releases/latest">
+          <a class="download" href="https://github.com/kingkong9003/haneul/releases/latest/download/Haneul-win64.zip" download>
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
             </svg>
@@ -362,7 +341,7 @@
             <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M0 0h7.5v7.5H0zm8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zm8.5 0H16V16H8.5z"/>
             </svg>
-            Windows 10 / 11 · x64 ZIP
+            Windows 10 / 11 · x64 ZIP · 약 277MB
           </span>
         </div>
       </div>
@@ -379,7 +358,7 @@
       <ol role="list">
         <li>
           <h3><span class="number">1</span>다운로드 및 확인</h3>
-          <p>Windows x64 ZIP을 내려받고 PowerShell에서 SHA-256을 확인하세요. 릴리스에 적힌 값과 다르면 설치하지 마세요.</p>
+          <p>Windows x64 ZIP을 내려받고 PowerShell에서 SHA-256을 확인하세요. <a href="https://github.com/kingkong9003/haneul/releases/latest">릴리스 페이지</a>에 적힌 값과 다르면 설치하지 마세요.</p>
         </li>
         <li>
           <h3><span class="number">2</span>압축 풀기 및 설치</h3>
