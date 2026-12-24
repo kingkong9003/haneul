@@ -11,3 +11,5 @@ Haneul 브라우저의 MPL 적용 코드와 그 수정 사항은 [Mozilla Public
 주소창에 `chrome://credits`를 입력하면 **Haneul core** 항목에서 MPL-2.0 전문을, 각 구성 요소 항목에서 해당 저작권 표시와 라이선스 고지를 읽을 수 있습니다. Chromium과 외부 라이브러리, 동봉된 런타임에는 각 권리자가 정한 라이선스가 적용됩니다.
 
 설치 및 실행 중 별도로 내려받는 광고·추적기 차단 목록과 관련 리소스에는 각 제공자의 이용 및 재배포 조건이 적용됩니다. 브라우저의 MPL-2.0이 이 자료에 대한 별도 재배포 권한을 부여하지는 않습니다.
+
+홈페이지 글꼴 · Pretendard Variable 서브셋 · Copyright © 2023 Kil Hyung-jin · [SIL Open Font License 1.1](fonts/OFL.txt)

@@ -7,6 +7,14 @@
   <title>Haneul (하늘) — Windows용 브라우저</title>
   <meta name="description" content="광고를 차단하고 탭 절전으로 메모리를 아끼는 가벼운 Windows 브라우저, Haneul(하늘)을 다운로드하세요.">
   <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("fonts/PretendardVariable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 45 930;
+      font-display: swap;
+    }
+
     :root {
       --paper: #fff;
       --ink: #102344;
@@ -44,7 +52,7 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 1rem/1.65 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font: 1rem/1.65 "Pretendard", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       word-break: keep-all;
       overflow-wrap: anywhere;
       -webkit-text-size-adjust: 100%;
@@ -100,11 +108,11 @@
       font-size: clamp(4.5rem, 7.6vw, 6.5rem);
       line-height: 1.05;
       font-weight: 780;
-      letter-spacing: -.067em;
+      letter-spacing: -.06em;
     }
-    h1 span { font-size: .41em; font-weight: 700; color: var(--blue); }
+    h1 span { font-size: .41em; font-weight: 700; letter-spacing: -.06em; color: var(--blue); }
     .summary {
-      max-width: 61%;
+      max-width: 58%;
       margin-top: 1.3rem;
       font-size: clamp(1.0625rem, 1.54vw, 1.25rem);
       font-weight: 550;
@@ -158,6 +166,7 @@
     .number {
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       background: var(--tint);
       color: var(--blue);
       width: 2rem;
@@ -166,20 +175,22 @@
       font-size: 1rem;
       letter-spacing: 0;
     }
-    li:not(:last-child) h3::after {
-      content: "";
-      flex: 1;
-      margin-left: .5rem;
-      border-top: 1px dashed var(--line);
+    @media (min-width: 880px) {
+      li:not(:last-child) h3::after {
+        content: "";
+        flex: 1;
+        margin-left: .5rem;
+        border-top: 1px dashed var(--line);
+      }
     }
     li p { margin-top: .85rem; color: var(--body); font-size: .965rem; letter-spacing: -.018em; line-height: 1.8; }
-    code { font: 600 .95em "Cascadia Mono", Consolas, monospace; color: var(--ink); }
+    code { font: 600 .95em "Pretendard", "Cascadia Mono", Consolas, monospace; color: var(--ink); }
     .updates {
       background: var(--panel);
       color: var(--body);
       border-radius: 14px;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 1.4rem;
       padding: 1.25rem 1.5rem;
       font-size: .925rem;
@@ -195,12 +206,15 @@
       letter-spacing: -.02em;
     }
     .updates svg { color: var(--blue); }
+    .updates p { text-wrap: pretty; }
+    .updates strong { white-space: nowrap; }
     footer { padding: 2rem 0; color: var(--muted); font-size: .875rem; }
     footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1040px) {
       .wrap { width: 91%; }
       .intro { padding: 44px 0 88px; }
+      .flight { width: 52%; right: -5%; }
       .english { font-size: .9rem; max-width: 55%; }
       .actions { gap: 1rem; }
       .download { padding: .9rem 1.3rem; font-size: 1rem; }
@@ -219,6 +233,7 @@
       .intro { text-align: center; padding: 0 0 1rem; }
       .flight {
         position: relative;
+        right: auto;
         width: min(96%, 22rem);
         margin: -.5rem auto -.75rem;
         transform: translateX(-5%);
@@ -233,7 +248,6 @@
       h2 { font-size: 1.55rem; }
       .guide { font-size: .86rem; }
       ol { grid-template-columns: 1fr; margin: 1.5rem 0; }
-      li:not(:last-child) h3::after { display: none; }
       li p { margin: .4rem 0 0 2.7rem; }
       .updates { display: block; padding: 1.15rem; }
       .updates h2 { margin-bottom: .6rem; }
@@ -335,8 +349,8 @@
         </svg>
 
         <h1>Haneul <span>하늘</span></h1>
-        <p class="summary">광고를 차단하고 탭 절전으로 메모리를 아끼는 가벼운 Windows 브라우저</p>
-        <p class="english" lang="en">A lightweight Windows browser with built-in ad blocking.</p>
+        <p class="summary">광고를 차단하고 메모리를 아끼는 가벼운 Windows 브라우저</p>
+        <p class="english" lang="en">A lightweight browser with built-in ad blocking.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kingkong9003/haneul/releases/latest">
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -364,12 +378,12 @@
       </div>
       <ol role="list">
         <li>
-          <h3><span class="number">1</span>ZIP 다운로드 및 확인</h3>
+          <h3><span class="number">1</span>다운로드 및 확인</h3>
           <p>Windows x64 ZIP을 내려받고 PowerShell에서 SHA-256을 확인하세요. 릴리스에 적힌 값과 다르면 설치하지 마세요.</p>
         </li>
         <li>
           <h3><span class="number">2</span>압축 풀기 및 설치</h3>
-          <p>Haneul을 닫고 ZIP 압축을 모두 푼 뒤 <code>install.cmd</code>를 두 번 클릭하세요. SmartScreen 경고가 뜨면 출처와 해시를 확인한 경우에만 실행하세요.</p>
+          <p>Haneul을 닫고 ZIP에서 <strong>모두 압축 풀기</strong>를 선택한 뒤 <code>install.cmd</code>를 두 번 클릭하세요. SmartScreen 경고가 뜨면 출처와 해시를 확인한 경우에만 실행하세요.</p>
         </li>
         <li>
           <h3><span class="number">3</span>바로 가기로 실행</h3>
