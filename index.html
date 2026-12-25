@@ -10,8 +10,8 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="icons/haneul.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
-  <title>Haneul (하늘) — Windows용 브라우저</title>
-  <meta name="description" content="광고를 차단하고 탭 절전으로 메모리를 아끼는 가벼운 Windows 브라우저, Haneul(하늘)을 다운로드하세요.">
+  <title>Haneul (하늘) — Windows·Android 브라우저</title>
+  <meta name="description" content="광고를 차단하고 탭 절전으로 메모리를 아끼는 가벼운 Windows·Android 브라우저, Haneul(하늘)을 다운로드하세요.">
   <style>
     @font-face {
       font-family: "Pretendard";
@@ -140,6 +140,9 @@
       letter-spacing: -.02em;
     }
     .download:hover { color: #fff; background: #104ec7; text-decoration: none; }
+    .download.secondary { background: var(--tint); color: var(--blue); box-shadow: inset 0 0 0 1px #1769f433; }
+    .download.secondary:hover { background: #dce8fd; color: #104ec7; }
+    .android-note { margin-top: 1.25rem; color: var(--body); font-size: .925rem; line-height: 1.8; }
     .platform {
       display: inline-flex;
       align-items: center;
@@ -328,7 +331,7 @@
         </svg>
 
         <h1>Haneul <span>하늘</span></h1>
-        <p class="summary">광고를 차단하고 메모리를 아끼는 가벼운 Windows 브라우저</p>
+        <p class="summary">광고를 차단하고 메모리를 아끼는 가벼운 Windows·Android 브라우저</p>
         <p class="english" lang="en">A lightweight browser with built-in ad blocking.</p>
         <div class="actions">
           <a class="download" href="https://github.com/kingkong9003/haneul/releases/latest/download/Haneul-win64.zip" download>
@@ -343,6 +346,15 @@
             </svg>
             Windows 10 / 11 · x64 ZIP · 약 277MB
           </span>
+        </div>
+        <div class="actions">
+          <a class="download secondary" href="https://github.com/kingkong9003/haneul/releases/latest/download/Haneul-arm64.apk" download>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+            </svg>
+            Android용 다운로드
+          </a>
+          <span class="platform">Android 10 이상 · arm64 APK · 약 117MB</span>
         </div>
       </div>
     </div>
@@ -369,6 +381,7 @@
           <p>필터 다운로드가 끝나면 바탕 화면이나 시작 메뉴의 <strong>Haneul</strong> 바로 가기로 실행하세요. 처음에는 몇 분 걸릴 수 있습니다.</p>
         </li>
       </ol>
+      <p class="android-note"><strong>Android:</strong> 휴대폰에서 APK를 내려받아 여세요. "출처를 알 수 없는 앱 설치"를 묻는 화면이 나오면 사용 중인 브라우저나 파일 앱에 대해 허용한 뒤 설치하세요. 업데이트는 새 APK를 같은 방법으로 설치하면 설정이 유지됩니다.</p>
       <aside class="updates" aria-labelledby="updates-heading">
         <h2 id="updates-heading">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
