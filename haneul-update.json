@@ -1,8 +1,8 @@
 {
-    "version":  "159.1.101.0-20261226m",
-    "url":  "https://github.com/kingkong9003/haneul/releases/download/haneul-159.1.101.0-20261226m/Haneul-159.1.101.0-20261226m-win64.zip",
-    "sha256":  "af553beef1160cda2e7f89982039efc6f38f126a7e0a0fed371628113b9bceae",
-    "size":  290344838,
-    "release_notes_url":  "https://github.com/kingkong9003/haneul/releases/tag/haneul-159.1.101.0-20261226m",
-    "minimum_version":  "159.1.101.0-20261223h"
+  "version": "159.1.101.0-20261226n",
+  "url": "https://github.com/kingkong9003/haneul/releases/download/haneul-159.1.101.0-20261226n/Haneul-159.1.101.0-20261226n-win64.zip",
+  "sha256": "2fea516fe8e584f1169beb011180b7491a8c62aaa08e26e03bbe80248c6f607f",
+  "size": 290358557,
+  "release_notes_url": "https://github.com/kingkong9003/haneul/releases/tag/haneul-159.1.101.0-20261226n",
+  "minimum_version": "159.1.101.0-20261223h"
 }
